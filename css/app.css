@@ -1032,9 +1032,9 @@ button.gvqn { color: var(--ink); cursor: pointer; }
   .glass .nav, .glass .actbar, .glass .fly, .glass .toast, .glass .top::before { background: var(--surface); -webkit-backdrop-filter: none; backdrop-filter: none; border-color: var(--line); }
 }
 
-/* Cinq onglets (17/12, Plan et réglages) : sous 360 px (Safari à 125 %), chaque onglet prend la largeur de son libellé, resserré */
+/* Cinq onglets (17/12, Plan et réglages ; « Jour » sur téléphone) : sous 360 px (Safari à 125 %), chaque onglet prend la largeur de son libellé */
 @media (max-width: 359.98px) {
-  .nav a { flex: 1 1 auto; min-width: 0; padding-inline: 0; letter-spacing: -.35px; }
+  .nav a { flex: 1 1 auto; min-width: var(--hit); padding-inline: 0; }
   .glass .nav { left: 6px; right: 6px; padding-inline: 2px; }
 }
 

@@ -722,6 +722,8 @@ Demande : enlever Liquid Glass sur la version ordinateur. Toutes les règles `.g
 
 Demande : faire de « Plan et réglages » un onglet à part entière avec une icône de paramètres. Nouvelle section `reg` (`#plan`, `#plus`) dans `js/nav.js`, entrée `#nh-reg` (engrenage) dans `index.html`, sans volet ; Progrès ne garde que Mon jeu · Stats. Libellé « Plan et réglages » sur ordinateur, « Réglages » sur téléphone. Icône en gris neutre (`--c-reg`) : un réglage n'a pas de teinte de section. Cinq onglets à 312 × 531 : la place manquait de ~8 px, sous 360 px chaque onglet prend la largeur de son libellé, resserré (`letter-spacing: -.35px`), capsule de verre élargie. Tests unitaires, parcours, perf et audit aux 6 passes sans écart.
 
+Même jour, après captures iPhone (libellés collés à 125 %) : « Aujourd’hui » devient « Jour » sur téléphone (ordinateur inchangé) ; le resserrement des lettres est retiré, chaque onglet garde au moins 44 px de large sous 360 px.
+
 ## Décisions à retenir
 
 | Sujet | Décision | Raison |
