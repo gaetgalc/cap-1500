@@ -1,4 +1,4 @@
-# Cap 1000
+# Cap 1500
 
 Coach d'échecs personnel, 100 % dans le navigateur.
 

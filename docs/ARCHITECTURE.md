@@ -1,4 +1,4 @@
-# Architecture de Cap 1000
+# Architecture de Cap 1500
 
 Détail de l'architecture, déplacé de CLAUDE.md le 17/11 : table des fichiers, routes et fonctionnement des écrans. Le texte est repris tel quel.
 

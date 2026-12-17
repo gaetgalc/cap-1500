@@ -17,7 +17,7 @@ test('index.html déclare le manifeste et les réglages iPhone', () => {
   assert.ok(attr(/<link rel="apple-touch-icon" href="([^"]+)"/), 'icône iPhone');
   assert.equal(attr(/<meta name="apple-mobile-web-app-capable" content="([^"]+)"/), 'yes');
   assert.equal(attr(/<meta name="apple-mobile-web-app-status-bar-style" content="([^"]+)"/), 'black');
-  assert.equal(attr(/<meta name="apple-mobile-web-app-title" content="([^"]+)"/), 'Cap 1000');
+  assert.equal(attr(/<meta name="apple-mobile-web-app-title" content="([^"]+)"/), 'Cap 1500');
   assert.match(attr(/<meta name="theme-color" content="([^"]+)"/) || '', /^#[0-9a-f]{6}$/i);
 });
 

@@ -228,7 +228,7 @@ function sndBtn() { const on = sound.enabled(); return `<button class="btn ico s
 
 function viewWelcome() {
   const imp = S.importing;
-  return `<div class="card welcome"><h1>Cap 1000</h1>
+  return `<div class="card welcome"><h1>Cap 1500</h1>
     <p class="sub">Entre ton pseudo Chess.com. Tes parties sont importées, analysées dans ton navigateur, puis transformées en puzzles, en cours et en plan d’entraînement.</p>
     <form id="wf" class="row"><input type="text" id="wu" placeholder="Pseudo Chess.com" autocomplete="off" autocapitalize="off" spellcheck="false" value="${esc(new URLSearchParams(location.search).get('u') || '')}" style="flex:1;min-width:180px"><button class="btn pri" ${imp && !imp.err ? 'disabled' : ''}>Importer mes parties</button></form>
     ${imp?.err ? `<p class="err">${esc(imp.err)}</p>` : imp ? '<p class="sub" id="imp">Connexion à Chess.com</p>' : ''}

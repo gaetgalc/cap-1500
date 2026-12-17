@@ -1,7 +1,7 @@
-# Cap 1000 : contexte du projet
+# Cap 1500 : contexte du projet
 
 Coach d'échecs personnel de Gaëtan (pseudo Chess.com `gaetcc`, GitHub `gaetgalc`).
-Objectif : passer 1000 Elo en Rapide avant le 1er janvier 2027.
+Objectif : passer 1500 Elo en Rapide (relevé de 1000 le 17/12) avant le 1er janvier 2027.
 Site : https://gaetgalc.github.io/cap-1000/?u=gaetcc
 
 Le journal des échanges et des décisions est dans `docs/JOURNAL.md` : lire la section qui concerne l'écran touché.

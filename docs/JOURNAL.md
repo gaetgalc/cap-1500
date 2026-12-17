@@ -724,6 +724,10 @@ Demande : faire de « Plan et réglages » un onglet à part entière avec une i
 
 Même jour, après captures iPhone (libellés collés à 125 %) : « Aujourd’hui » devient « Jour » sur téléphone (ordinateur inchangé) ; le resserrement des lettres est retiré, chaque onglet garde au moins 44 px de large sous 360 px.
 
+## 64. Cap 1500 (17/12)
+
+Demande : passer toute l'app de « Cap 1000 » à « Cap 1500 ». Nom affiché (titre, app installée, accueil, sauvegarde, README) et objectif par défaut à 1500 ; un objectif encore enregistré à 1000 passe une fois à 1500 (`goal1500` dans `js/state.js`). Inchangés exprès : clés de stockage `cap1000:`, base IndexedDB `cap1000`, identifiant des sauvegardes (`app: 'cap1000'`), nom du dépôt et adresse du site (réglages GitHub). Les textes pédagogiques « sous 1000 » décrivent un niveau, pas l'objectif : gardés.
+
 ## Décisions à retenir
 
 | Sujet | Décision | Raison |

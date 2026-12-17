@@ -14,7 +14,7 @@ export function pack(user, lsAll, db, now = Date.now()) {
 }
 // Vérifie un fichier lu et en tire ce qu'il faut écrire. Lève une erreur en français si le fichier ne convient pas.
 export function unpack(obj) {
-  if (!obj || obj.app !== 'cap1000' || typeof obj.user !== 'string' || !obj.ls || !obj.db) throw new Error('Ce fichier n’est pas une sauvegarde de Cap 1000.');
+  if (!obj || obj.app !== 'cap1000' || typeof obj.user !== 'string' || !obj.ls || !obj.db) throw new Error('Ce fichier n’est pas une sauvegarde de Cap 1500.');
   if (obj.format > FORMAT) throw new Error('Sauvegarde faite par une version plus récente du site : recharge la page puis réessaie.');
   const lsOut = Object.fromEntries(Object.entries(obj.ls).filter(([k]) => !SECRET.includes(k)));
   return { user: obj.user, at: obj.at, ls: { ...lsOut, user: obj.user }, db: obj.db };
@@ -43,7 +43,7 @@ export async function exportFile(user) {
 // Lit un fichier choisi par l'utilisateur : renvoie la sauvegarde vérifiée, sans rien écrire.
 export async function readFile(file) {
   let obj;
-  try { obj = JSON.parse(await file.text()); } catch { throw new Error('Fichier illisible : choisis le fichier .json téléchargé depuis Cap 1000.'); }
+  try { obj = JSON.parse(await file.text()); } catch { throw new Error('Fichier illisible : choisis le fichier .json téléchargé depuis Cap 1500.'); }
   return unpack(obj);
 }
 // Remplace les données de l'appareil par la sauvegarde. La clé du coach et le modèle choisi restent.
