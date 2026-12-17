@@ -2,7 +2,7 @@
 
 Coach d'échecs personnel de Gaëtan (pseudo Chess.com `gaetcc`, GitHub `gaetgalc`).
 Objectif : passer 1500 Elo en Rapide avant fin juin 2027 (relevé le 17/12 ; avant : 1000 avant le 1er janvier 2027).
-Site : https://gaetgalc.github.io/cap-1000/?u=gaetcc
+Site : https://gaetgalc.github.io/cap-1500/?u=gaetcc (dépôt renommé de `cap-1000` en `cap-1500` le 17/12 ; l'origine `gaetgalc.github.io` ne change pas, donc les données locales du navigateur restent)
 
 Le journal des échanges et des décisions est dans `docs/JOURNAL.md` : lire la section qui concerne l'écran touché.
 
