@@ -714,6 +714,10 @@ Liste de Vercel : focus visible, zoom autorisé, chiffres tabulaires, titres éq
 
 Essai Liquid Glass : réglage « Barres en verre (essai) » dans Apparence (`look.glass`, classe `glass` sur `<html>`, désactivé par défaut, emporté par la sauvegarde). Seules les barres qui flottent au-dessus du contenu deviennent translucides et floutées (onglets, barre d'actions, en-tête du téléphone, volets, messages) ; sur téléphone, onglets et barre d'actions deviennent des capsules détachées des bords, sans changer leur encombrement. Retour au plein si le système demande moins de transparence ou plus de contraste, ou sans `backdrop-filter`. Piège rencontré : un `backdrop-filter` sur `.top` en fait le repère des éléments `fixed` qu'il contient, et la barre d'onglets (enfant de `.top` sur téléphone) remontait en haut : le flou de l'en-tête est porté par `.top::before`. Le même jour, Gaëtan l'adopte : **verre par défaut** (`DEFAULT.glass = true`, réglage « Barres en verre » Oui / Non ; un choix « Non » enregistré est gardé). `NOGLASS=1 node tests/audit-ui.js` audite avec les barres pleines ; audit par défaut sans écart sur les 6 passes.
 
+## 62. Pas de verre sur ordinateur (17/12)
+
+Demande : enlever Liquid Glass sur la version ordinateur. Toutes les règles `.glass` de `css/app.css` (y compris les replis sans `backdrop-filter` et en transparence réduite) sont désormais sous `@media (max-width: 859px)` : à partir de 860 px, barre d'actions, volets et messages retrouvent leur fond plein, même si le réglage est sur Oui. Le réglage devient « Barres en verre (téléphone) ». Audit 1366 × 768, 1280 × 860 et 390 × 664 sans écart.
+
 ## Décisions à retenir
 
 | Sujet | Décision | Raison |
