@@ -17,9 +17,9 @@ const S = {
 // S.rev : version des données (parties, analyses). touch() à chaque changement de S.data ou S.an : les calculs gardés par memo() sont alors refaits.
 const touch = () => { S.rev++; };
 const memo = makeMemo(() => viewKey(S, dkey()));
-// Objectif relevé de 1000 à 1500 (17/12) : un objectif encore enregistré à 1000 passe une fois à 1500.
-if (ls.get('goal')?.elo === 1000 && !ls.get('goal1500')) { ls.set('goal', { ...ls.get('goal'), elo: 1500 }); ls.set('goal1500', true); }
-const goal = () => ls.get('goal', { elo: 1500, date: new Date().getFullYear() + '-12-31' });
+// Objectif relevé le 17/12 : 1500 Elo pour fin juin 2027. Un objectif enregistré avant (1000, fin 2026) est mis à jour une fois.
+if (ls.get('goal') && !ls.get('goal2027')) { const g = ls.get('goal'); ls.set('goal', { elo: g.elo === 1000 ? 1500 : g.elo, date: '2027-06-30' }); ls.set('goal2027', true); }
+const goal = () => ls.get('goal', { elo: 1500, date: '2027-06-30' });
 const rapidAll = () => (S.data ? S.data.games.filter((g) => g.tc === 'rapid') : []);
 const games = () => (S.data ? st.filterGames(S.data.games, S.f) : []); // cadence suivie ET période : seulement dans les vues qui montrent le sélecteur de période
 const cadenceGames = () => (S.data ? st.filterGames(S.data.games, { ...S.f, days: 0 }) : []); // cadence suivie, toute la période (cours, priorités)

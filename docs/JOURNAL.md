@@ -728,6 +728,8 @@ Même jour, après captures iPhone (libellés collés à 125 %) : « Aujourd’h
 
 Demande : passer toute l'app de « Cap 1000 » à « Cap 1500 ». Nom affiché (titre, app installée, accueil, sauvegarde, README) et objectif par défaut à 1500 ; un objectif encore enregistré à 1000 passe une fois à 1500 (`goal1500` dans `js/state.js`). Inchangés exprès : clés de stockage `cap1000:`, base IndexedDB `cap1000`, identifiant des sauvegardes (`app: 'cap1000'`), nom du dépôt et adresse du site (réglages GitHub). Les textes pédagogiques « sous 1000 » décrivent un niveau, pas l'objectif : gardés.
 
+Même jour : échéance fixée à fin juin 2027 (`2027-06-30`, par défaut et pour l'objectif déjà enregistré, une fois, drapeau `goal2027` qui remplace `goal1500`).
+
 ## Décisions à retenir
 
 | Sujet | Décision | Raison |
