@@ -1,12 +1,11 @@
 // Plan et réglages (#plan) : objectif, cadence suivie, clé API, apparence, sauvegarde.
 import { ls } from '../store.js';
-import { $, F_DLONG, esc, tabs, iosBrowser } from '../ui.js';
+import { $, F_DLONG, esc, iosBrowser } from '../ui.js';
 import { DAY } from '../progress.js';
 import { board } from '../board.js';
 import { MODELS, coachKey, coachModel } from '../coach.js';
 import { toast } from '../toast.js';
 import * as sound from '../sound.js';
-import { PRO_TABS } from '../nav.js';
 import * as look from '../look.js';
 import { S, dkey, goal, rapidAll } from '../state.js';
 import { cadenceField, upToDate } from './cartes.js';
@@ -41,7 +40,7 @@ function viewPlan() {
   const played = rapidAll().filter((g) => g.t >= monday).length;
   const target = Math.max(4, Math.round((hours * 60 * 0.5) / 25));
   const g = goal();
-  return `${tabs('plan', PRO_TABS)}<h1>Plan et réglages</h1>
+  return `<h1>Plan et réglages</h1>
   <div class="card stack"><h2>Données</h2><p class="sub">Compte ${esc(S.user)}. Les nouvelles parties sont récupérées toutes seules.</p><div class="row">${cadenceField()}</div><div class="row"><button class="btn" data-act="refresh" ${S.importing && !S.importing.err ? 'aria-busy="true"' : ''}>Mettre à jour</button><span class="sub">${upToDate()}</span></div></div>
   <div class="card"><h2>Semaine du ${F_DLONG(new Date(wk + 'T00:00:00'))}</h2>
       <div class="row"><label for="hrs" class="sub">Temps disponible</label><select id="hrs">${[3, 4, 5, 6, 8, 10].map((h) => `<option value="${h}" ${h === hours ? 'selected' : ''}>${h} h par semaine</option>`).join('')}</select></div>

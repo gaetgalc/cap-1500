@@ -718,6 +718,10 @@ Essai Liquid Glass : réglage « Barres en verre (essai) » dans Apparence (`loo
 
 Demande : enlever Liquid Glass sur la version ordinateur. Toutes les règles `.glass` de `css/app.css` (y compris les replis sans `backdrop-filter` et en transparence réduite) sont désormais sous `@media (max-width: 859px)` : à partir de 860 px, barre d'actions, volets et messages retrouvent leur fond plein, même si le réglage est sur Oui. Le réglage devient « Barres en verre (téléphone) ». Audit 1366 × 768, 1280 × 860 et 390 × 664 sans écart.
 
+## 63. Plan et réglages, onglet à part entière (17/12)
+
+Demande : faire de « Plan et réglages » un onglet à part entière avec une icône de paramètres. Nouvelle section `reg` (`#plan`, `#plus`) dans `js/nav.js`, entrée `#nh-reg` (engrenage) dans `index.html`, sans volet ; Progrès ne garde que Mon jeu · Stats. Libellé « Plan et réglages » sur ordinateur, « Réglages » sur téléphone. Icône en gris neutre (`--c-reg`) : un réglage n'a pas de teinte de section. Cinq onglets à 312 × 531 : la place manquait de ~8 px, sous 360 px chaque onglet prend la largeur de son libellé, resserré (`letter-spacing: -.35px`), capsule de verre élargie. Tests unitaires, parcours, perf et audit aux 6 passes sans écart.
+
 ## Décisions à retenir
 
 | Sujet | Décision | Raison |

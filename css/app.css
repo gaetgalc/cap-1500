@@ -29,6 +29,7 @@
   --c-learn: var(--c-train); /* ancien Apprendre, réuni dans S'entraîner : cours, ouvertures, lignes */
   --c-games: #c79cf0; /* Parties : violet */
   --c-prog: #6fd3c6; /* Progrès : turquoise (8.7:1 sur --surface, 7.6:1 sur --bg) */
+  --c-reg: var(--ink2); /* Plan et réglages (17/12) : gris neutre, l'engrenage n'a pas de teinte de section */
   /* Échiquier (lot 1 du 16/11) : vert du site adouci, propre au site (ni celui de Chess.com ni celui de Lichess).
      Palettes au choix dans Plan et réglages > Apparence (js/look.js pose pal-bois / pal-bleu sur <html>). */
   --pal-vert-l: #e7ead5; --pal-vert-d: #7b9c63;
@@ -572,7 +573,8 @@ a:is([href^="#accueil"], [href^="#avantpartie"]) { --sec: var(--c-jour); }
 a:is([href^="#entrainer"], [href^="#puzzles"], [href^="#erreur"], [href^="#inedits"], [href^="#historique"], [href^="#exos"], [href^="#drill"], [href^="#gagner"], [href^="#idees"], [href^="#rush"], [href^="#finale"]) { --sec: var(--c-train); }
 a:is([href^="#partie"], [href^="#jouer"], [href^="#mesouvertures"], [href^="#monouv"], [href="#ouvertures"], [href^="#echiquier"]) { --sec: var(--c-games); }
 a:is([href^="#cours"], [href^="#apprendre"], [href^="#ligne"], [href^="#ouvertures/"]) { --sec: var(--c-learn); }
-a:is([href^="#bilan"], [href^="#stats"], [href^="#plan"], [href^="#plus"]) { --sec: var(--c-prog); }
+a:is([href^="#bilan"], [href^="#stats"]) { --sec: var(--c-prog); }
+a:is([href^="#plan"], [href^="#plus"]) { --sec: var(--c-reg); }
 /* Entrée inactive : teinte atténuée mais reconnaissable ; entrée active : pleine couleur et fond légèrement teinté */
 .nav a > svg { color: color-mix(in srgb, var(--sec) 72%, transparent); }
 .nav a.on > svg { color: var(--sec); }
@@ -1028,6 +1030,12 @@ button.gvqn { color: var(--ink); cursor: pointer; }
 } }
 @media (max-width: 859px) and (prefers-reduced-transparency: reduce), (max-width: 859px) and (prefers-contrast: more) {
   .glass .nav, .glass .actbar, .glass .fly, .glass .toast, .glass .top::before { background: var(--surface); -webkit-backdrop-filter: none; backdrop-filter: none; border-color: var(--line); }
+}
+
+/* Cinq onglets (17/12, Plan et réglages) : sous 360 px (Safari à 125 %), chaque onglet prend la largeur de son libellé, resserré */
+@media (max-width: 359.98px) {
+  .nav a { flex: 1 1 auto; min-width: 0; padding-inline: 0; letter-spacing: -.35px; }
+  .glass .nav { left: 6px; right: 6px; padding-inline: 2px; }
 }
 
 /* ===== Survol (demande du 16/11) : tout élément cliquable s'éclaire sous la souris, jamais au toucher ===== */

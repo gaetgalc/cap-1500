@@ -4,9 +4,10 @@ export const SECTIONS = {
   acc: ['accueil', 'avantpartie'],
   ent: ['entrainer', 'puzzles', 'erreur', 'inedits', 'historique', 'exos', 'drill', 'gagner', 'idees', 'rush', 'finales', 'finale', 'cours', 'apprendre', 'ligne'],
   par: ['parties', 'partie', 'jouer', 'mesouvertures', 'monouv', 'echiquier'],
-  pro: ['bilan', 'stats', 'plan', 'plus'],
+  pro: ['bilan', 'stats'],
+  reg: ['plan', 'plus'], // Plan et réglages : onglet à part entière (17/12), sans volet
 };
-export const ROOT = { acc: 'accueil', ent: 'entrainer', par: 'parties', pro: 'bilan' };
+export const ROOT = { acc: 'accueil', ent: 'entrainer', par: 'parties', pro: 'bilan', reg: 'plan' };
 
 // Section d'une adresse (#route/…). #ouvertures : sans argument « Mes ouvertures » (Parties), avec argument le catalogue (S'entraîner).
 export function sectionOf(hash) {
@@ -26,4 +27,4 @@ export function tabTarget(sec, cur, last) {
 // Onglets internes (refonte du 16/11) : Cours / Ouvertures, Parties / Mes ouvertures. Ils doublent le volet de la navigation, utile sur téléphone.
 export const LEARN_TABS = [['cours', '#cours', 'Cours'], ['ouv', '#ouvertures/apprendre', 'Ouvertures']];
 export const GAMES_TABS = [['parties', '#parties', 'Parties'], ['ouv', '#ouvertures', 'Ouvertures'], ['fb', '#echiquier', 'Échiquier']];
-export const PRO_TABS = [['bilan', '#bilan', 'Mon jeu'], ['stats', '#stats', 'Stats'], ['plan', '#plan', 'Plan']];
+export const PRO_TABS = [['bilan', '#bilan', 'Mon jeu'], ['stats', '#stats', 'Stats']];

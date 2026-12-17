@@ -47,12 +47,13 @@ const check = (ok, label) => { console.log((ok ? 'ok   ' : 'ÉCHEC') + ' ' + lab
   check(await S(() => document.querySelector('.lgbtn').getBoundingClientRect().bottom <= document.querySelector('#nav').getBoundingClientRect().top), 'accueil en 390 × 664 : les boutons de la dernière partie restent au-dessus de la barre du bas');
   await page.setViewportSize({ width: 390, height: 760 }); await sleep(300);
   // Onglets du téléphone (revue HIG, tâche 4) : un appui mène à la dernière page de la section, sans volet ; un second appui, à son entrée
-  check(await S(() => document.querySelectorAll('#nav .grp-h').length === 4 && !document.querySelector('#nh-ent').hasAttribute('aria-haspopup') && !document.querySelector('#nh-ent').hasAttribute('aria-expanded')), 'navigation : 4 onglets, sans menu (ni aria-haspopup) sur téléphone');
+  check(await S(() => document.querySelectorAll('#nav .grp-h').length === 5 && !document.querySelector('#nh-ent').hasAttribute('aria-haspopup') && !document.querySelector('#nh-ent').hasAttribute('aria-expanded')), 'navigation : 5 onglets (dont Plan et réglages), sans menu (ni aria-haspopup) sur téléphone');
   await page.setViewportSize({ width: 390, height: 664 }); await sleep(300);
   await page.tap('#nh-ent'); await sleep(500);
   check(await S(() => location.hash === '#entrainer' && !document.querySelector('#fly-ent a').offsetParent && document.querySelector('#nh-ent').classList.contains('on')), 'onglet S’entraîner : mène à sa page, sans volet');
   await page.goto(`http://localhost:${PORT}/?u=${USER}&debug#stats`); await sleep(800);
-  check(await S(() => document.querySelectorAll('#view .seg2.pztabs a').length === 3 && document.querySelector('#view .seg2.pztabs a.on').textContent === 'Stats' && document.documentElement.scrollWidth <= innerWidth), 'Stats : onglets Mon jeu · Stats · Plan, dans la largeur');
+  check(await S(() => document.querySelectorAll('#view .seg2.pztabs a').length === 2 && document.querySelector('#view .seg2.pztabs a.on').textContent === 'Stats' && document.documentElement.scrollWidth <= innerWidth), 'Stats : onglets Mon jeu · Stats, dans la largeur');
+  check(await S(() => { const a = document.querySelector('#nh-reg'); return !!a && !a.hasAttribute('aria-haspopup') && a.getAttribute('href') === '#plan'; }), 'navigation : onglet Plan et réglages, simple lien');
   await page.tap('#nh-par'); await sleep(500);
   check(await S(() => location.hash === '#parties'), 'onglet Parties : mène à la liste');
   await page.tap('#nh-pro'); await sleep(500);
@@ -327,7 +328,7 @@ const check = (ok, label) => { console.log((ok ? 'ok   ' : 'ÉCHEC') + ' ' + lab
   const errAt = await S(() => { const s = window.__cap; for (const g of s.data.games) { const e = s.an[g.id]?.errs?.[0]; if (e && !s.an[g.id].bad) return { t: g.t, ply: e.ply }; } return null; });
   check(!!errAt, 'anciennes adresses : une erreur analysée existe pour visiter #erreur/<partie>/<coup>');
   const OLD = [
-    ['#plus', { hash: '#plan', h1: 'Plan et réglages', nav: 'pro' }],
+    ['#plus', { hash: '#plan', h1: 'Plan et réglages', nav: 'reg' }],
     ['#ouvertures', { h1: 'Ouvertures', nav: 'par', cg: '#exb' }],
     ['#ouvertures/apprendre', { h1: 'Apprendre les ouvertures', nav: 'ent' }],
     ['#ouvertures/italienne', { ttl: 'Ouverture', h1: 'Partie italienne', nav: 'ent', cg: '#opb' }],

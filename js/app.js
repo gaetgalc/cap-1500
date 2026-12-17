@@ -322,7 +322,7 @@ function render(keepScroll) {
   const y = scrollY;
   destroyBoards();
   $('#tip').hidden = true;
-  if (location.hash === '#plus') { history.replaceState(null, '', '#plan'); } // ancien menu Plus : ses entrées sont dans S'entraîner et Plan
+  if (location.hash === '#plus') { history.replaceState(null, '', '#plan'); } // ancien menu Plus : ses entrées sont dans S'entraîner et Plan et réglages
   const v = $('#view'), [r, a, b, c] = route();
   paintJob();
   $('#nav').hidden = !S.data;
@@ -348,6 +348,7 @@ function render(keepScroll) {
 const phoneNav = matchMedia('(max-width: 859px)');
 const navGroups = () => [...document.querySelectorAll('#nav .grp')];
 function navOpen(g, on) {
+  if (on && !g.querySelector('.fly')) return; // entrée sans volet
   if (on) { navFill(g); navGroups().forEach((o) => o !== g && navOpen(o, false)); }
   g.classList.toggle('open', on);
   if (!phoneNav.matches) g.querySelector('.grp-h').setAttribute('aria-expanded', on);
@@ -356,6 +357,7 @@ function navOpen(g, on) {
 function navAria() {
   navGroups().forEach((g) => {
     const h = g.querySelector('.grp-h');
+    if (!g.querySelector('.fly')) return; // entrée sans volet (Plan et réglages) : un simple lien
     if (phoneNav.matches) { navOpen(g, false); ['aria-haspopup', 'aria-expanded', 'aria-controls'].forEach((a) => h.removeAttribute(a)); }
     else { h.setAttribute('aria-haspopup', 'true'); h.setAttribute('aria-controls', 'fly-' + g.dataset.menu); h.setAttribute('aria-expanded', g.classList.contains('open')); }
   });
@@ -406,6 +408,7 @@ navGroups().forEach((g) => {
   g.addEventListener('keydown', (ev) => {
     if (phoneNav.matches) return; // pas de volet sur téléphone
     const items = navItems(g), i = items.indexOf(document.activeElement);
+    if (!items.length) return; // entrée sans volet
     if (ev.key === 'ArrowDown' || ev.key === 'ArrowUp') {
       ev.preventDefault(); ev.stopPropagation(); navOpen(g, true);
       const n = ev.key === 'ArrowDown' ? (i < 0 ? 0 : (i + 1) % items.length) : (i <= 0 ? items.length - 1 : i - 1);
